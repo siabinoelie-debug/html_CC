@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Noëlie — Lomé, Togo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --or: #C8922A;
+      --or-light: #F5E6C8;
+      --brun: #3B2314;
+      --creme: #FAF6EF;
+      --vert: #2E5B3C;
+      --texte: #1A1209;
+      --texte-doux: #6B5540;
+    }
+
+    body { font-family: 'DM Sans', sans-serif; background: var(--creme); color: var(--texte); }
+
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 3rem;
+      border-bottom: 1px solid rgba(200,146,42,0.2);
+      background: var(--creme);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--brun); letter-spacing: 0.02em; }
+    .nav-logo span { color: var(--or); font-style: italic; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--texte-doux); font-size: 0.875rem; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--or); }
+    .nav-cta {
+      background: var(--or); color: #fff; border: none; padding: 0.6rem 1.5rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500;
+      border-radius: 2px; cursor: pointer; letter-spacing: 0.06em; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--brun); }
+
+    .hero {
+      min-height: 88vh;
+      background: linear-gradient(160deg, var(--brun) 0%, #5C3820 55%, #7D4E2D 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding: 4rem 3rem;
+    }
+    .hero-pattern {
+      position: absolute; inset: 0; opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C8922A' fill-opacity='1'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 40px 40px;
+    }
+    .hero-gold-line {
+      position: absolute; left: 3rem; top: 3rem; bottom: 3rem;
+      width: 3px; background: linear-gradient(to bottom, transparent, var(--or), transparent);
+      opacity: 0.7;
+    }
+    .hero-content { text-align: center; position: relative; max-width: 700px; }
+    .hero-eyebrow {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--or); margin-bottom: 1.5rem;
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; display: block; width: 40px; height: 1px; background: var(--or); opacity: 0.5;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      color: #fff; line-height: 1.05;
+      margin-bottom: 0.4rem; font-weight: 400;
+    }
+    .hero-title em { color: var(--or); font-style: italic; }
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 1.1rem; color: rgba(255,255,255,0.55); margin-bottom: 2.5rem;
+      letter-spacing: 0.04em;
+    }
+    .hero-desc { font-size: 1rem; color: rgba(255,255,255,0.72); line-height: 1.7; margin-bottom: 3rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--or); color: #fff; padding: 0.9rem 2.2rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase; border: none;
+      cursor: pointer; border-radius: 2px; transition: all 0.2s;
+    }
+    .btn-primary:hover { background: #fff; color: var(--brun); }
+    .btn-ghost {
+      background: transparent; color: rgba(255,255,255,0.8);
+      padding: 0.9rem 2.2rem; font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem; font-weight: 400; letter-spacing: 0.08em;
+      text-transform: uppercase; border: 1px solid rgba(255,255,255,0.3);
+      cursor: pointer; border-radius: 2px; transition: all 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--or); color: var(--or); }
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      color: rgba(255,255,255,0.35); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    }
+    .scroll-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--or); opacity: 0.6; animation: bounce 2s infinite; }
+    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+    .strip {
+      background: var(--or); color: #fff;
+      display: flex; justify-content: center; align-items: center; gap: 3rem;
+      padding: 1rem 3rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      flex-wrap: wrap;
+    }
+    .strip-item { display: flex; align-items: center; gap: 0.5rem; }
+    .strip-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.5); }
+
+    .about { display: flex; padding: 5rem 3rem; gap: 4rem; align-items: center; max-width: 1100px; margin: 0 auto; }
+    .about-text { flex: 1; }
+    .section-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--or); margin-bottom: 1rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--brun); line-height: 1.2; margin-bottom: 1.5rem; }
+    .section-title em { color: var(--or); font-style: italic; }
+    .about-text p { color: var(--texte-doux); line-height: 1.8; font-size: 0.95rem; margin-bottom: 1rem; }
+    .about-stats { display: flex; gap: 2rem; margin-top: 2rem; }
+    .stat { text-align: center; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--or); font-weight: 700; }
+    .stat-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--texte-doux); margin-top: 0.2rem; }
+    .about-visual {
+      flex: 0 0 360px; height: 420px; background: var(--brun);
+      border-radius: 4px; position: relative;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .about-visual-inner { text-align: center; color: rgba(255,255,255,0.15); font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic; }
+    .plate-icon { font-size: 4rem; margin-bottom: 0.5rem; display: block; color: var(--or); opacity: 0.3; }
+    .about-frame { position: absolute; inset: 1rem; border: 1px solid rgba(200,146,42,0.2); border-radius: 2px; pointer-events: none; }
+
+    .menu-section { background: var(--brun); padding: 5rem 3rem; }
+    .menu-header { text-align: center; margin-bottom: 3rem; }
+    .menu-tabs { display: inline-flex; border: 1px solid rgba(200,146,42,0.3); border-radius: 2px; }
+    .menu-tab-wrap { text-align: center; }
+    .menu-tab {
+      padding: 0.65rem 1.8rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; cursor: pointer; border: none;
+      background: transparent; color: rgba(255,255,255,0.5);
+      transition: all 0.2s; border-radius: 0;
+    }
+    .menu-tab.active { background: var(--or); color: #fff; }
+    .menu-tab:hover:not(.active) { color: rgba(255,255,255,0.8); }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 1.5rem auto 0; }
+    .menu-card {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(200,146,42,0.15);
+      border-radius: 4px; padding: 1.5rem; transition: border-color 0.2s, background 0.2s;
+    }
+    .menu-card:hover { border-color: rgba(200,146,42,0.5); background: rgba(200,146,42,0.05); }
+    .menu-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.6rem; }
+    .menu-card-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #fff; font-weight: 400; }
+    .menu-card-price { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--or); font-weight: 700; }
+    .menu-card-desc { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+    .menu-badge { display: inline-block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.2rem 0.6rem; border-radius: 2px; margin-top: 0.8rem; }
+    .badge-signature { background: rgba(200,146,42,0.2); color: var(--or); }
+    .badge-vege { background: rgba(46,91,60,0.3); color: #7BC48E; }
+
+    .atmo { padding: 5rem 3rem; max-width: 1100px; margin: 0 auto; text-align: center; }
+    .atmo-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; margin-top: 3rem; }
+    .atmo-card { background: var(--brun); border-radius: 4px; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 1.5rem; }
+    .atmo-card-tall { grid-row: span 2; min-height: 360px; }
+    .atmo-card-short { min-height: 170px; }
+    .atmo-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%); }
+    .atmo-card-content { position: relative; z-index: 1; }
+    .atmo-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--or); }
+    .atmo-name { font-family: 'Playfair Display', serif; font-size: 1rem; color: #fff; margin-top: 0.2rem; }
+    .atmo-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -60%); font-size: 3.5rem; color: rgba(200,146,42,0.15); }
+
+    .resa { background: var(--or); padding: 5rem 3rem; text-align: center; }
+    .resa-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); color: #fff; margin-bottom: 0.8rem; }
+    .resa-sub { font-size: 1rem; color: rgba(255,255,255,0.8); margin-bottom: 2.5rem; }
+    .resa-form { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; max-width: 700px; margin: 0 auto; }
+    .resa-form input, .resa-form select {
+      padding: 0.85rem 1.2rem; border: none; border-radius: 2px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      background: rgba(255,255,255,0.95); color: var(--brun);
+      flex: 1; min-width: 150px; outline: none;
+    }
+    .resa-btn {
+      padding: 0.85rem 2rem; background: var(--brun); color: #fff; border: none;
+      font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; border-radius: 2px;
+      white-space: nowrap; transition: background 0.2s;
+    }
+    .resa-btn:hover { background: #1A1209; }
+
+    .contact { padding: 4rem 3rem; display: flex; gap: 4rem; align-items: center; justify-content: center; flex-wrap: wrap; max-width: 900px; margin: 0 auto; }
+    .contact-item { text-align: center; }
+    .contact-icon { font-size: 1.6rem; color: var(--or); margin-bottom: 0.6rem; display: block; }
+    .contact-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--texte-doux); margin-bottom: 0.3rem; }
+    .contact-val { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--brun); }
+
+    .footer { background: var(--brun); color: rgba(255,255,255,0.4); text-align: center; padding: 2rem 3rem; font-size: 0.8rem; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--or); margin-bottom: 0.5rem; }
+    .divider { width: 40px; height: 2px; background: var(--or); margin: 1rem auto; }
+
+    @media (max-width: 768px) {
+      .nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 3rem 1.5rem; }
+      .about { flex-direction: column; padding: 3rem 1.5rem; }
+      .about-visual { flex: none; width: 100%; height: 280px; }
+      .atmo-grid { grid-template-columns: 1fr; }
+      .atmo-card-tall { min-height: 260px; grid-row: span 1; }
+      .strip { gap: 1rem; padding: 1rem; }
+      .strip-dot { display: none; }
+      .resa-form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-logo">Restaurant <span>Noëlie</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">Notre histoire</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#ambiance">Ambiance</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Réserver</button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-pattern"></div>
+    <div class="hero-gold-line"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Lomé, Togo — Cuisine authentique</div>
+      <h1 class="hero-title">La saveur<br>du <em>terroir togolais</em></h1>
+      <p class="hero-subtitle">Un voyage culinaire au cœur de l'Afrique de l'Ouest</p>
+      <p class="hero-desc">Chez Noëlie, chaque plat raconte une histoire. Des recettes familiales transmises de génération en génération, revisitées avec passion au cœur de Lomé.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Voir notre menu</button>
+        <button class="btn-ghost" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Réserver une table</button>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-dot"></div>
+      Découvrir
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="strip-item"><i class="ti ti-clock"></i> Lun – Sam : 11h – 23h</div>
+    <div class="strip-dot"></div>
+    <div class="strip-item"><i class="ti ti-map-pin"></i> Avenue du 24 Janvier, Lomé</div>
+    <div class="strip-dot"></div>
+    <div class="strip-item"><i class="ti ti-phone"></i> +228 90 00 00 00</div>
+    <div class="strip-dot"></div>
+    <div class="strip-item"><i class="ti ti-star-filled"></i> Ouvert depuis 2012</div>
+  </div>
+
+  <!-- À PROPOS -->
+  <section id="about" style="background: var(--creme);">
+    <div class="about">
+      <div class="about-text">
+        <p class="section-label">Notre histoire</p>
+        <h2 class="section-title">Une cuisine qui<br>vous <em>ressemble</em></h2>
+        <p>Fondé par Noëlie SIABI en 2025, notre restaurant est né d'une passion simple : partager la richesse de la gastronomie togolaise avec Lomé et ses visiteurs.</p>
+        <p>Du gboma dessi aux grillades au feu de bois, chaque recette est préparée avec des ingrédients locaux soigneusement sélectionnés auprès de producteurs de la région Maritime.</p>
+        <div class="about-stats">
+          <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Années d'expérience</div></div>
+          <div class="stat"><div class="stat-num">40+</div><div class="stat-label">Plats au menu</div></div>
+          <div class="stat"><div class="stat-num">200</div><div class="stat-label">Couverts / jour</div></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-frame"></div>
+        <div class="about-visual-inner">
+          <span class="plate-icon">🍲</span>
+          <div>Cuisine togolaise<br>authentique</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="menu-section">
+    <div class="menu-header">
+      <p class="section-label" style="color:var(--or)">Ce que nous servons</p>
+      <h2 style="font-family:'Playfair Display',serif; font-size:2.2rem; color:#fff; margin-bottom:0.3rem;">Nos spécialités</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="menu-tab-wrap">
+      <div class="menu-tabs">
+        <button class="menu-tab active" data-tab="plats">Plats</button>
+        <button class="menu-tab" data-tab="entrees">Entrées</button>
+        <button class="menu-tab" data-tab="boissons">Boissons</button>
+        <button class="menu-tab" data-tab="desserts">Desserts</button>
+      </div>
+    </div>
+
+    <div id="tab-plats" class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-top"><span class="menu-card-name">Gboma Dessi</span><span class="menu-card-price">3 500 FCFA</span></div>
+        <p class="menu-card-desc">Épinards frais mijotés au poisson fumé, servis avec du tô de maïs ou du riz blanc.</p>
+        <span class="menu-badge badge-signature">Signature</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-top"><span class="menu-card-name">Sauce Arachide</span><span class="menu-card-price">3 200 FCFA</span></div>
+        <p class="menu-card-desc">Pâte d'arachides maison cuisinée avec poulet fermier, tomates et épices du marché.</p>
+        <span class="menu-badge badge-signature">Coup de cœur</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-top"><span class="menu-card-name">Grillades Kodjo</span><span class="menu-card-price">5 000 FCFA</span></div>
+        <p class="menu-card-desc">Brochettes de bœuf marinées aux herbes locales, grillées au feu de bois, servies avec attiéké.</p>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-top"><span class="menu-card-name">Fufu & Efo Riro</span><span class="menu-card-price">2 800 FCFA</span></div>
+        <p class="menu-card-desc">Fufu de banane plantain accompagné d'une sauce légumes verts et viande de chèvre.</p>
+        <span class="menu-badge badge-vege">Végétarien possible</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-top"><span class="menu-card-name">Poisson Braisé</span><span class="menu-card-price">4 500 FCFA</span></div>
+        <p class="menu-card-desc">Tilapia frais du lac Togo, braisé entier avec oignons, piments et citron vert.</p>
+        <span class="menu-badge badge-signature">Spécial weekend</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-top"><span class="menu-card-name">Riz Jollof maison</span><span class="menu-card-price">2 500 FCFA</span></div>
+        <p class="menu-card-desc">Riz cuisiné en sauce tomate parfumée, accompagné de poulet rôti et de salade fraîche.</p>
+      </div>
+    </div>
+
+    <div id="tab-entrees" class="menu-grid" style="display:none">
+      <div class="menu-card">
+        <div class="menu-card-top"><span class="menu-card-name">Salade de papaye verte</span><span class="menu-card-price">1 500 FCFA</span></div>
+        <p class="menu-card-desc">Papaye verte râpée, tomates cerises, citron vert et piment doux.</p>
+        <span class="menu-badge badge-vege">Végétarien</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-top"><span class="menu-card-name">Accras de crevettes</span><span class="menu-card-price">2 000 FCFA</span></div>
+        <p class="menu-card-desc">Beignets croustillants aux crevettes fraîches du golfe, sauce tartare maison.</p>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-top"><span class="menu-card-name">Soupe de gombo</span><span class="menu-card-price">1 800 FCFA</span></div>
+        <p class="menu-card-desc">Soupe onctueuse à base de gombo, tomates fraîches et poisson salé.</p>
+        <span class="menu-badge badge-signature">Maison</span>
+      </div>
+    </div>
+
+    <div id="tab-boissons" class="menu-grid" style="display:none">
+      <div class="menu-card">
+        <div class="menu-card-top"><span class="menu-card-name">Jus de bissap</span><span class="menu-card-price">800 FCFA</span></div>
+        <p class="menu-card-desc">Infusion froide de fleurs d'hibiscus, sucre de canne, gingembre frais.</p>
+        <span class="menu-badge badge-vege">Naturel</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-top"><span class="menu-card-name">Jus de gingembre</span><span class="menu-card-price">700 FCFA</span></div>
+        <p class="menu-card-desc">Gingembre frais pressé, citron vert, miel de pays. Revigorant.</p>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-top"><span class="menu-card-name">Cocktail Lomé Sunset</span><span class="menu-card-price">2 500 FCFA</span></div>
+        <p class="menu-card-desc">Notre signature : mangue, passion, rhum blanc et grenadine. Sans alcool possible.</p>
+        <span class="menu-badge badge-signature">Signature</span>
+      </div>
+    </div>
+
+    <div id="tab-desserts" class="menu-grid" style="display:none">
+      <div class="menu-card">
+        <div class="menu-card-top"><span class="menu-card-name">Beignets de plantain</span><span class="menu-card-price">1 200 FCFA</span></div>
+        <p class="menu-card-desc">Plantain mûr frit, servi chaud avec du miel et une pincée de cannelle.</p>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-top"><span class="menu-card-name">Mousse de coco</span><span class="menu-card-price">1 500 FCFA</span></div>
+        <p class="menu-card-desc">Mousse légère à la noix de coco fraîche, garnie d'ananas rôti et zestes de citron.</p>
+        <span class="menu-badge badge-signature">Coup de cœur</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="ambiance" style="background: var(--creme);">
+    <div class="atmo">
+      <p class="section-label">L'endroit</p>
+      <h2 style="font-family:'Playfair Display',serif; font-size:2.2rem; color:var(--brun); margin-bottom:0.3rem;">Une atmosphère <em style="color:var(--or); font-style:italic;">unique</em></h2>
+      <div class="divider"></div>
+      <div class="atmo-grid">
+        <div class="atmo-card atmo-card-tall">
+          <div class="atmo-overlay"></div>
+          <span class="atmo-icon">🌅</span>
+          <div class="atmo-card-content"><div class="atmo-label">Terrasse</div><div class="atmo-name">Vue sur le golfe de Guinée</div></div>
+        </div>
+        <div class="atmo-card atmo-card-short">
+          <div class="atmo-overlay"></div>
+          <span class="atmo-icon">🎶</span>
+          <div class="atmo-card-content"><div class="atmo-label">Soir</div><div class="atmo-name">Musique live le vendredi</div></div>
+        </div>
+        <div class="atmo-card atmo-card-short">
+          <div class="atmo-overlay"></div>
+          <span class="atmo-icon">🕯️</span>
+          <div class="atmo-card-content"><div class="atmo-label">Salle privée</div><div class="atmo-name">Événements & cérémonies</div></div>
+        </div>
+        <div class="atmo-card atmo-card-short">
+          <div class="atmo-overlay"></div>
+          <span class="atmo-icon">🌿</span>
+          <div class="atmo-card-content"><div class="atmo-label">Cadre</div><div class="atmo-name">Jardin ombragé</div></div>
+        </div>
+        <div class="atmo-card atmo-card-short">
+          <div class="atmo-overlay"></div>
+          <span class="atmo-icon">🍹</span>
+          <div class="atmo-card-content"><div class="atmo-label">Bar</div><div class="atmo-name">Cocktails & jus frais</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reservation" class="resa">
+    <p style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-bottom:0.8rem;">Réservez votre table</p>
+    <h2 class="resa-title">Venez nous rendre visite</h2>
+    <p class="resa-sub">Garantissez votre place pour une expérience inoubliable</p>
+    <div class="resa-form">
+      <input type="text" placeholder="Votre nom" />
+      <input type="date" />
+      <select>
+        <option>1 personne</option>
+        <option>2 personnes</option>
+        <option>3 personnes</option>
+        <option>4 personnes</option>
+        <option>5+ personnes</option>
+      </select>
+      <select>
+        <option>11h00</option><option>12h00</option><option>13h00</option>
+        <option>19h00</option><option>20h00</option><option>21h00</option>
+      </select>
+      <button class="resa-btn" onclick="alert('Merci ! Votre réservation a bien été enregistrée.')">Confirmer</button>
+    </div>
+  </section>
+
+  <section id="contact" style="background: var(--creme);">
+    <div class="contact">
+      <div class="contact-item">
+        <i class="ti ti-map-pin contact-icon"></i>
+        <div class="contact-label">Adresse</div>
+        <div class="contact-val">Av. du 24 Janvier, Lomé</div>
+      </div>
+      <div class="contact-item">
+        <i class="ti ti-clock contact-icon"></i>
+        <div class="contact-label">Horaires</div>
+        <div class="contact-val">Lun – Sam · 11h à 23h</div>
+      </div>
+      <div class="contact-item">
+        <i class="ti ti-phone contact-icon"></i>
+        <div class="contact-label">Téléphone</div>
+        <div class="contact-val">+228 90 00 00 00</div>
+      </div>
+      <div class="contact-item">
+        <i class="ti ti-mail contact-icon"></i>
+        <div class="contact-label">Email</div>
+        <div class="contact-val">contact@restaurantnoelie.tg</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-logo">Restaurant Noëlie</div>
+    <p>© 2024 Restaurant Noëlie — Lomé, Togo. Tous droits réservés.</p>
+  </footer>
+
+  <script>
+    
+    document.querySelectorAll('.menu-tab').forEach(tab => {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        const target = this.dataset.tab;
+        document.querySelectorAll('[id^="tab-"]').forEach(el => el.style.display = 'none');
+        document.getElementById('tab-' + target).style.display = 'grid';
+      });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+
+</body>
+</html>
